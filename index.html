@@ -1,0 +1,2031 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KINETA Mobilitas — Solusi Sewa Mobil Modern &amp; Manajemen Armada Indonesia</title>
+    <meta
+      name="description"
+      content="KINETA Mobilitas menghadirkan layanan sewa mobil listrik, SUV eksekutif, MPV premium, dan manajemen armada korporat berbasis kunci digital di Indonesia."
+    />
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="KINETA Mobilitas — Solusi Sewa Mobil Modern Indonesia" />
+    <meta
+      property="og:description"
+      content="Pemesanan instan dalam 90 detik, akses kunci digital smartphone, dan armada kendaraan listrik serta eksekutif terawat di 14 kota Indonesia."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/hero-ev.jpg" />
+    <meta property="og:locale" content="id_ID" />
+
+    <!-- Google Fonts: Expressive Display (Space Grotesk) + Clean Body (Inter) + Mono (JetBrains Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS Play CDN (Zero-build GitHub Pages ready) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              canvas: '#F5F6F3',
+              surface: '#FFFFFF',
+              ink: '#202421',
+              muted: '#777E78',
+              lime: '#A5C95B',
+              hairline: '#E1E5DE',
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Custom GPU-Accelerated Styles & Typography Scale -->
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Motion One Library (ESM Bridge) -->
+    <script type="module">
+      import { animate, inView } from 'https://cdn.jsdelivr.net/npm/motion@11.15.0/+esm';
+      window.Motion = { animate, inView };
+    </script>
+
+    <!-- GSAP + ScrollTrigger, Lenis Smooth Scroll, Lucide Icons, Alpine.js -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.475.0/dist/umd/lucide.min.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
+  </head>
+
+  <body
+    x-data="kinetaApp()"
+    x-init="init()"
+    class="bg-canvas text-ink bg-architectural-grid antialiased selection:bg-lime selection:text-ink"
+  >
+    <!-- =========================================================
+         1. NAVBAR (SEMANTIC HEADER + NAV)
+         ========================================================= -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-10 pt-3 sm:pt-4 pointer-events-none">
+      <nav
+        aria-label="Navigasi Utama"
+        class="pointer-events-auto mx-auto max-w-7xl rounded-full border border-hairline transition-transform duration-300"
+        :class="scrolled ? 'bg-white/92 backdrop-blur-xl py-2 px-4 sm:px-6' : 'bg-canvas/88 backdrop-blur-md py-2.5 px-4 sm:px-6'"
+      >
+        <div class="flex items-center justify-between gap-3">
+          <!-- Brand Identity -->
+          <a
+            href="#beranda"
+            @click.prevent="scrollToSection('beranda')"
+            class="touch-target inline-flex items-center gap-2.5 group"
+          >
+            <span class="w-9 h-9 rounded-full bg-ink flex items-center justify-center icon-react group-hover:scale-105">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 17L10 7H14L8 17H4Z" fill="#A5C95B" />
+                <path d="M12 17L16.5 9.5L20 17H12Z" fill="#F5F6F3" />
+              </svg>
+            </span>
+            <span class="flex flex-col leading-none">
+              <span class="font-display text-base font-bold tracking-tight text-ink">KINETA</span>
+              <span class="text-[10px] font-medium tracking-[0.18em] text-muted uppercase">Mobilitas</span>
+            </span>
+          </a>
+
+          <!-- Desktop Menu with Animated scaleX Underline -->
+          <div class="hidden lg:flex items-center gap-1">
+            <a
+              href="#beranda"
+              @click.prevent="scrollToSection('beranda')"
+              :class="activeSection === 'beranda' ? 'is-active text-ink font-semibold' : 'text-muted hover:text-ink'"
+              class="nav-link-line touch-target inline-flex items-center px-3.5 text-xs font-medium transition-colors"
+            >
+              Beranda
+            </a>
+            <a
+              href="#perusahaan"
+              @click.prevent="scrollToSection('perusahaan')"
+              :class="activeSection === 'perusahaan' ? 'is-active text-ink font-semibold' : 'text-muted hover:text-ink'"
+              class="nav-link-line touch-target inline-flex items-center px-3.5 text-xs font-medium transition-colors"
+            >
+              Perusahaan
+            </a>
+            <a
+              href="#solusi"
+              @click.prevent="scrollToSection('solusi')"
+              :class="activeSection === 'solusi' ? 'is-active text-ink font-semibold' : 'text-muted hover:text-ink'"
+              class="nav-link-line touch-target inline-flex items-center px-3.5 text-xs font-medium transition-colors"
+            >
+              Solusi Mobilitas
+            </a>
+            <a
+              href="#armada"
+              @click.prevent="scrollToSection('armada')"
+              :class="activeSection === 'armada' ? 'is-active text-ink font-semibold' : 'text-muted hover:text-ink'"
+              class="nav-link-line touch-target inline-flex items-center px-3.5 text-xs font-medium transition-colors"
+            >
+              Armada Kami
+            </a>
+            <a
+              href="#peta-jalan"
+              @click.prevent="scrollToSection('peta-jalan')"
+              :class="activeSection === 'peta-jalan' ? 'is-active text-ink font-semibold' : 'text-muted hover:text-ink'"
+              class="nav-link-line touch-target inline-flex items-center px-3.5 text-xs font-medium transition-colors"
+            >
+              Alur Sewa
+            </a>
+            <a
+              href="#kontak"
+              @click.prevent="scrollToSection('kontak')"
+              :class="activeSection === 'kontak' ? 'is-active text-ink font-semibold' : 'text-muted hover:text-ink'"
+              class="nav-link-line touch-target inline-flex items-center px-3.5 text-xs font-medium transition-colors"
+            >
+              Kontak
+            </a>
+          </div>
+
+          <!-- Header Actions -->
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              @click="scrollToSection('armada')"
+              class="btn-sweep touch-target hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-canvas text-xs font-medium cursor-pointer group"
+            >
+              <span>Jelajahi Armada</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 icon-react icon-react-diagonal"></i>
+            </button>
+
+            <button
+              type="button"
+              @click="openModal()"
+              class="btn-sweep-dark touch-target hidden md:inline-flex items-center px-4 py-2 rounded-full bg-lime text-ink text-xs font-semibold cursor-pointer"
+            >
+              Reservasi Unit
+            </button>
+
+            <!-- Mobile Drawer Toggle (min 44x44px) -->
+            <button
+              type="button"
+              @click="mobileMenuOpen = !mobileMenuOpen"
+              :aria-expanded="mobileMenuOpen"
+              aria-label="Buka atau tutup menu navigasi"
+              class="touch-target lg:hidden w-11 h-11 rounded-full bg-white border border-hairline flex items-center justify-center text-ink cursor-pointer"
+            >
+              <i x-show="!mobileMenuOpen" data-lucide="menu" class="w-5 h-5"></i>
+              <i x-show="mobileMenuOpen" x-cloak data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Mobile Dropdown Menu (GPU opacity + transform transition) -->
+      <div
+        x-show="mobileMenuOpen"
+        x-cloak
+        x-transition:enter="transition ease-out duration-250"
+        x-transition:enter-start="opacity-0 -translate-y-3 scale-95"
+        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+        x-transition:leave="transition ease-in duration-180"
+        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+        x-transition:leave-end="opacity-0 -translate-y-2 scale-95"
+        class="pointer-events-auto lg:hidden mt-2.5 mx-auto max-w-7xl rounded-2xl bg-white/95 backdrop-blur-xl border border-hairline p-4"
+      >
+        <div class="flex flex-col gap-1">
+          <a href="#beranda" @click.prevent="scrollToSection('beranda')" class="touch-target flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-canvas">
+            <span>Beranda</span>
+            <span x-show="activeSection === 'beranda'" class="w-2 h-2 rounded-full bg-lime"></span>
+          </a>
+          <a href="#perusahaan" @click.prevent="scrollToSection('perusahaan')" class="touch-target flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-canvas">
+            <span>Perusahaan</span>
+            <span x-show="activeSection === 'perusahaan'" class="w-2 h-2 rounded-full bg-lime"></span>
+          </a>
+          <a href="#solusi" @click.prevent="scrollToSection('solusi')" class="touch-target flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-canvas">
+            <span>Solusi Mobilitas</span>
+            <span x-show="activeSection === 'solusi'" class="w-2 h-2 rounded-full bg-lime"></span>
+          </a>
+          <a href="#armada" @click.prevent="scrollToSection('armada')" class="touch-target flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-canvas">
+            <span>Armada Kami</span>
+            <span x-show="activeSection === 'armada'" class="w-2 h-2 rounded-full bg-lime"></span>
+          </a>
+          <a href="#peta-jalan" @click.prevent="scrollToSection('peta-jalan')" class="touch-target flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-canvas">
+            <span>Alur Proses Sewa</span>
+            <span x-show="activeSection === 'peta-jalan'" class="w-2 h-2 rounded-full bg-lime"></span>
+          </a>
+          <a href="#kontak" @click.prevent="scrollToSection('kontak')" class="touch-target flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-canvas">
+            <span>Kontak</span>
+            <span x-show="activeSection === 'kontak'" class="w-2 h-2 rounded-full bg-lime"></span>
+          </a>
+        </div>
+        <div class="mt-3 pt-3 border-t border-hairline grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            @click="scrollToSection('armada')"
+            class="touch-target px-4 rounded-full bg-ink text-white text-xs font-medium cursor-pointer"
+          >
+            Jelajahi Armada
+          </button>
+          <button
+            type="button"
+            @click="openModal()"
+            class="touch-target px-4 rounded-full bg-lime text-ink text-xs font-semibold cursor-pointer"
+          >
+            Reservasi Unit
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         MAIN CONTENT LANDMARK
+         ========================================================= -->
+    <main>
+      <!-- =======================================================
+           2. HERO SECTION (HIGH-LCP IMAGE + SINGLE H1)
+           ======================================================= -->
+      <section id="beranda" class="pt-24 sm:pt-28 pb-10 px-4 sm:px-6 lg:px-10">
+        <div class="mx-auto max-w-7xl">
+          <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-hairline bg-ink min-h-[580px] sm:min-h-[660px] lg:min-h-[720px] flex flex-col justify-between">
+            <!-- Hero LCP Visual (loading="eager", explicit width & height for CLS=0) -->
+            <div class="absolute inset-0 overflow-hidden">
+              <img
+                id="hero-parallax-img"
+                src="images/hero-ev.jpg"
+                alt="SUV listrik flagship KINETA Mobilitas terparkir di paviliun arsitektur beton modern Indonesia"
+                width="1344"
+                height="756"
+                loading="eager"
+                fetchpriority="high"
+                class="w-full h-full object-cover object-[72%_center] sm:object-center will-change-transform"
+              />
+              <div class="absolute inset-0 bg-gradient-to-r from-[#171A18]/92 via-[#171A18]/65 to-transparent sm:via-[#171A18]/48"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#171A18]/90 via-transparent to-[#171A18]/30"></div>
+            </div>
+
+            <!-- Top Status Strip -->
+            <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 p-6 sm:p-10 lg:p-12">
+              <div class="hero-reveal inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md">
+                <span class="relative flex h-2 w-2">
+                  <span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-lime"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-lime"></span>
+                </span>
+                <span class="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-canvas">
+                  Ekosistem Mobilitas Modern Indonesia
+                </span>
+              </div>
+
+              <div class="hero-reveal hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs text-canvas/90">
+                <i data-lucide="battery-charging" class="w-3.5 h-3.5 text-lime"></i>
+                <span>Hub Aktif: SCBD Jakarta · Bandung · Surabaya · Bali</span>
+              </div>
+            </div>
+
+            <!-- Hero Editorial Headline (SINGLE H1) -->
+            <div class="relative z-10 px-6 sm:px-10 lg:px-12 py-4 max-w-2xl">
+              <h1 class="hero-reveal font-display text-hero-fluid font-bold text-canvas">
+                Mobilitas Masa Depan. <span class="text-lime">Tanpa Batas.</span>
+              </h1>
+              <p class="hero-reveal mt-5 text-base sm:text-lg text-hairline/90 leading-relaxed max-w-xl">
+                Layanan sewa kendaraan listrik dan armada eksekutif generasi
+                terbaru dengan verifikasi digital 90 detik, akses kunci pintar,
+                serta transparansi tarif penuh untuk personal dan korporat.
+              </p>
+
+              <div class="hero-reveal mt-8 flex flex-wrap items-center gap-3.5">
+                <button
+                  type="button"
+                  @click="scrollToSection('armada')"
+                  class="btn-sweep-dark touch-target group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-lime text-ink text-sm font-semibold cursor-pointer"
+                >
+                  <span>Jelajahi Armada</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 icon-react icon-react-right"></i>
+                </button>
+
+                <button
+                  type="button"
+                  @click="openModal()"
+                  class="btn-sweep touch-target inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/12 text-canvas border border-white/20 backdrop-blur-md text-sm font-medium cursor-pointer"
+                >
+                  <i data-lucide="calculator" class="w-4 h-4 text-lime"></i>
+                  <span>Simulasi Sewa Cepat</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Bottom Telemetry Bar -->
+            <div class="relative z-10 px-6 sm:px-10 lg:px-12 pb-6 sm:pb-8 pt-4">
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="hero-reveal card-gpu rounded-2xl bg-ink/70 backdrop-blur-md border border-white/15 p-4">
+                  <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-hairline/75">
+                    <span>Kesiapan Armada</span>
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-lime"></i>
+                  </div>
+                  <div class="mt-1.5 font-display text-xl sm:text-2xl font-bold text-white">99,4%</div>
+                  <div class="mt-0.5 text-xs text-hairline/70">Inspeksi 64-titik pra-jalan</div>
+                </div>
+
+                <div class="hero-reveal card-gpu rounded-2xl bg-ink/70 backdrop-blur-md border border-white/15 p-4">
+                  <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-hairline/75">
+                    <span>Jangkauan Hub</span>
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-lime"></i>
+                  </div>
+                  <div class="mt-1.5 font-display text-xl sm:text-2xl font-bold text-white">14 Kota</div>
+                  <div class="mt-0.5 text-xs text-hairline/70">Jawa, Bali, &amp; Sumatera</div>
+                </div>
+
+                <div class="hero-reveal card-gpu rounded-2xl bg-ink/70 backdrop-blur-md border border-white/15 p-4">
+                  <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-hairline/75">
+                    <span>Rasio Armada EV</span>
+                    <i data-lucide="zap" class="w-3.5 h-3.5 text-lime"></i>
+                  </div>
+                  <div class="mt-1.5 font-display text-xl sm:text-2xl font-bold text-white">68%</div>
+                  <div class="mt-0.5 text-xs text-hairline/70">Target 100% nol-emisi 2027</div>
+                </div>
+
+                <div class="hero-reveal card-gpu rounded-2xl bg-ink/70 backdrop-blur-md border border-white/15 p-4">
+                  <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-hairline/75">
+                    <span>Serah Terima</span>
+                    <i data-lucide="key-round" class="w-3.5 h-3.5 text-lime"></i>
+                  </div>
+                  <div class="mt-1.5 font-display text-xl sm:text-2xl font-bold text-white">&lt; 3 Menit</div>
+                  <div class="mt-0.5 text-xs text-hairline/70">Kunci digital via smartphone</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           3. TENTANG PERUSAHAAN (ASYMMETRIC 5/7 EDITORIAL SPLIT)
+           ======================================================= -->
+      <section id="perusahaan" class="reveal-group py-20 sm:py-28 px-4 sm:px-6 lg:px-10">
+        <div class="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <!-- Left Sticky Editorial Column -->
+          <div class="lg:col-span-5 reveal-item">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-hairline text-xs font-medium text-muted">
+              <i data-lucide="layers" class="w-3.5 h-3.5 text-ink"></i>
+              <span>Profil &amp; Visi Perusahaan</span>
+            </span>
+
+            <h2 class="mt-5 font-display text-h2-fluid font-bold text-ink">
+              Standar Baru Sewa Kendaraan Tanpa Gesekan di Indonesia.
+            </h2>
+
+            <p class="mt-5 text-base text-muted leading-relaxed">
+              Didirikan di Jakarta pada 2023, KINETA Mobilitas menjembatani celah
+              antara rental mobil konvensional dan ekosistem mobilitas modern
+              yang bersih, terukur secara telemetri, serta sepenuhnya digital.
+            </p>
+
+            <!-- Vision Callout Card -->
+            <aside class="mt-8 rounded-2xl bg-white border border-hairline p-6">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-muted">
+                    Visi Mobilitas 2030
+                  </span>
+                  <p class="mt-2 text-sm font-medium text-ink leading-relaxed">
+                    Menjadi tulang punggung transportasi listrik dan armada
+                    korporat paling tepercaya di Indonesia dengan nol hambatan
+                    administrasi.
+                  </p>
+                </div>
+                <span class="w-10 h-10 rounded-full bg-canvas border border-hairline flex items-center justify-center shrink-0">
+                  <i data-lucide="compass" class="w-4 h-4 text-ink"></i>
+                </span>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-hairline grid grid-cols-2 gap-6">
+                <div>
+                  <div class="font-display text-2xl sm:text-3xl font-bold text-ink">18.400+</div>
+                  <div class="mt-1 text-xs text-muted">Perjalanan selesai dengan aman</div>
+                </div>
+                <div>
+                  <div class="font-display text-2xl sm:text-3xl font-bold text-ink">
+                    4,96 <span class="text-base text-muted">/ 5</span>
+                  </div>
+                  <div class="mt-1 text-xs text-muted">Indeks kepuasan klien korporat</div>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Right Architectural Pillars (1px hairline separation) -->
+          <div class="lg:col-span-7 flex flex-col gap-4">
+            <article class="reveal-item card-gpu group rounded-2xl bg-white border border-hairline p-6 sm:p-8 hover:border-ink/35">
+              <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6">
+                <span class="font-mono-tech text-xs font-semibold px-3 py-1.5 rounded-full bg-canvas border border-hairline text-ink group-hover:bg-lime group-hover:border-lime transition-colors shrink-0 w-fit">
+                  01
+                </span>
+                <div>
+                  <h3 class="font-display text-h3-fluid font-semibold text-ink">
+                    Presisi Operasional Berbasis Telemetri
+                  </h3>
+                  <p class="mt-2 text-sm sm:text-base text-muted leading-relaxed">
+                    Setiap unit terhubung ke pusat diagnostik KINETA OS untuk
+                    memantau kesehatan baterai, tekanan ban, dan jadwal perawatan
+                    preventif sebelum kendaraan diserahkan ke tangan Anda.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="reveal-item card-gpu group rounded-2xl bg-white border border-hairline p-6 sm:p-8 hover:border-ink/35">
+              <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6">
+                <span class="font-mono-tech text-xs font-semibold px-3 py-1.5 rounded-full bg-canvas border border-hairline text-ink group-hover:bg-lime group-hover:border-lime transition-colors shrink-0 w-fit">
+                  02
+                </span>
+                <div>
+                  <h3 class="font-display text-h3-fluid font-semibold text-ink">
+                    Transparansi Tarif Tanpa Biaya Tersembunyi
+                  </h3>
+                  <p class="mt-2 text-sm sm:text-base text-muted leading-relaxed">
+                    Struktur tarif all-inclusive mencakup asuransi komprehensif
+                    All-Risk, bantuan darurat 24/7 di jalan, serta kuota
+                    pengisian daya cepat di jaringan SPKLU mitra strategis.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="reveal-item card-gpu group rounded-2xl bg-white border border-hairline p-6 sm:p-8 hover:border-ink/35">
+              <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6">
+                <span class="font-mono-tech text-xs font-semibold px-3 py-1.5 rounded-full bg-canvas border border-hairline text-ink group-hover:bg-lime group-hover:border-lime transition-colors shrink-0 w-fit">
+                  03
+                </span>
+                <div>
+                  <h3 class="font-display text-h3-fluid font-semibold text-ink">
+                    Akses Kunci Digital Tanpa Antrean Loket
+                  </h3>
+                  <p class="mt-2 text-sm sm:text-base text-muted leading-relaxed">
+                    Verifikasi e-KYC biometrik dan Kunci Digital NFC/BLE
+                    menghilangkan birokrasi kertas. Pesan, buka pintu mobil, dan
+                    mulai berkendara langsung dari ponsel pintar Anda.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           4. SOLUSI MOBILITAS (ASYMMETRIC 12-COL BENTO GRID)
+           ======================================================= -->
+      <section id="solusi" class="reveal-group py-20 sm:py-28 px-4 sm:px-6 lg:px-10 border-t border-hairline">
+        <div class="mx-auto max-w-7xl">
+          <div class="reveal-item flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14">
+            <div class="max-w-2xl">
+              <span class="font-mono-tech text-xs uppercase tracking-[0.16em] text-muted">
+                Solusi Mobilitas Terpadu
+              </span>
+              <h2 class="mt-3 font-display text-h2-fluid font-bold text-ink">
+                Satu Ekosistem untuk Setiap Skala Perjalanan.
+              </h2>
+            </div>
+            <p class="text-sm sm:text-base text-muted leading-relaxed max-w-md">
+              Dirancang asimetris untuk menyesuaikan kebutuhan personal,
+              protokoler VIP, hingga transformasi armada listrik perusahaan.
+            </p>
+          </div>
+
+          <!-- Dynamic Asymmetric Bento (7/5 + 5/7) — Anti-AI-Slop -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Featured Dark Corporate Card (7 Columns) -->
+            <article class="reveal-item card-gpu group lg:col-span-7 rounded-2xl bg-ink text-canvas border border-ink p-7 sm:p-9 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime/15 border border-lime/35 text-xs font-medium text-lime">
+                    <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+                    <span>B2B &amp; Enterprise</span>
+                  </span>
+                  <button
+                    type="button"
+                    @click="openModal('byd-seal', 'Langganan Armada Korporat (FaaS)')"
+                    aria-label="Ajukan Solusi Armada Korporat"
+                    class="touch-target w-11 h-11 rounded-full border border-white/20 flex items-center justify-center text-canvas group-hover:bg-lime group-hover:text-ink group-hover:border-lime transition-colors cursor-pointer"
+                  >
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 icon-react icon-react-diagonal"></i>
+                  </button>
+                </div>
+
+                <h3 class="mt-6 font-display text-2xl sm:text-3xl font-bold">
+                  Langganan Armada Korporat (Fleet-as-a-Service)
+                </h3>
+                <p class="mt-3 text-sm sm:text-base text-hairline/80 leading-relaxed max-w-xl">
+                  Alihkan armada operasional perusahaan Anda ke kendaraan rendah
+                  emisi tanpa beban depresiasi aset, pengurusan pajak STNK,
+                  maupun perawatan rutin.
+                </p>
+
+                <ul class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-canvas/90">
+                  <li class="flex items-center gap-2.5">
+                    <i data-lucide="check" class="w-4 h-4 text-lime shrink-0"></i>
+                    <span>Dasbor analitik biaya &amp; emisi karbon</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <i data-lucide="check" class="w-4 h-4 text-lime shrink-0"></i>
+                    <span>Unit pengganti darurat dalam 2 jam</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <i data-lucide="check" class="w-4 h-4 text-lime shrink-0"></i>
+                    <span>Faktur pajak &amp; termin B2B terintegrasi</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <i data-lucide="check" class="w-4 h-4 text-lime shrink-0"></i>
+                    <span>Hemat biaya operasional s.d. 28%</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="mt-8 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.1em] text-hairline/65 block">Efisiensi Armada</span>
+                  <span class="font-display text-xl font-bold text-lime">Hemat s.d. 28% / Tahun</span>
+                </div>
+                <button
+                  type="button"
+                  @click="openModal('byd-seal', 'Langganan Armada Korporat (FaaS)')"
+                  class="btn-sweep-dark touch-target px-5 py-2.5 rounded-full bg-lime text-ink text-xs font-semibold cursor-pointer"
+                >
+                  Ajukan Proposal Korporat
+                </button>
+              </div>
+            </article>
+
+            <!-- Daily & Weekly Rental (5 Columns) -->
+            <article class="reveal-item card-gpu group lg:col-span-5 rounded-2xl bg-white border border-hairline p-7 sm:p-9 flex flex-col justify-between hover:border-ink/35">
+              <div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-canvas border border-hairline text-xs font-medium text-muted">
+                    <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-ink"></i>
+                    <span>Personal &amp; Bisnis</span>
+                  </span>
+                  <button
+                    type="button"
+                    @click="openModal('ioniq-5', 'Sewa Harian & Mingguan Fleksibel')"
+                    aria-label="Pilih Sewa Harian"
+                    class="touch-target w-11 h-11 rounded-full border border-hairline flex items-center justify-center text-ink group-hover:bg-ink group-hover:text-white transition-colors cursor-pointer"
+                  >
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 icon-react icon-react-diagonal"></i>
+                  </button>
+                </div>
+
+                <h3 class="mt-6 font-display text-2xl font-bold text-ink">
+                  Sewa Harian &amp; Mingguan Fleksibel
+                </h3>
+                <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+                  Akses unit listrik atau hybrid lepas kunci maupun dengan
+                  pengemudi untuk mobilitas dinas, bandara, dan akhir pekan.
+                </p>
+              </div>
+
+              <div class="mt-8 pt-5 border-t border-hairline flex items-center justify-between gap-4">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.1em] text-muted block">Tarif Mulai</span>
+                  <span class="font-display text-lg font-bold text-ink">Rp 1.350.000 / hari</span>
+                </div>
+                <button
+                  type="button"
+                  @click="openModal('ioniq-5', 'Sewa Harian & Mingguan Fleksibel')"
+                  class="btn-sweep touch-target px-4 py-2.5 rounded-full bg-canvas border border-hairline text-ink text-xs font-semibold cursor-pointer"
+                >
+                  Pesan Harian
+                </button>
+              </div>
+            </article>
+
+            <!-- Executive Chauffeur (5 Columns) -->
+            <article class="reveal-item card-gpu group lg:col-span-5 rounded-2xl bg-white border border-hairline p-7 sm:p-9 flex flex-col justify-between hover:border-ink/35">
+              <div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-canvas border border-hairline text-xs font-medium text-muted">
+                    <i data-lucide="user-check" class="w-3.5 h-3.5 text-ink"></i>
+                    <span>Protokoler &amp; VIP</span>
+                  </span>
+                  <button
+                    type="button"
+                    @click="openModal('alphard-hev', 'Layanan Chauffeur Eksekutif', true)"
+                    aria-label="Pilih Layanan Chauffeur"
+                    class="touch-target w-11 h-11 rounded-full border border-hairline flex items-center justify-center text-ink group-hover:bg-ink group-hover:text-white transition-colors cursor-pointer"
+                  >
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 icon-react icon-react-diagonal"></i>
+                  </button>
+                </div>
+
+                <h3 class="mt-6 font-display text-2xl font-bold text-ink">
+                  Layanan Chauffeur Eksekutif
+                </h3>
+                <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+                  Pengemudi tersertifikasi hospitality &amp; defensive driving,
+                  fasih berbahasa Inggris, dengan kabin lounge berkecepatan
+                  Wi-Fi penuh.
+                </p>
+              </div>
+
+              <div class="mt-8 pt-5 border-t border-hairline flex items-center justify-between gap-4">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.1em] text-muted block">Ketepatan Waktu</span>
+                  <span class="font-display text-lg font-bold text-ink">99,8% On-Time SLA</span>
+                </div>
+                <button
+                  type="button"
+                  @click="openModal('alphard-hev', 'Layanan Chauffeur Eksekutif', true)"
+                  class="btn-sweep touch-target px-4 py-2.5 rounded-full bg-canvas border border-hairline text-ink text-xs font-semibold cursor-pointer"
+                >
+                  Pesan Chauffeur
+                </button>
+              </div>
+            </article>
+
+            <!-- Long-Term EV Subscription (7 Columns) -->
+            <article class="reveal-item card-gpu group lg:col-span-7 rounded-2xl bg-white border border-hairline p-7 sm:p-9 flex flex-col justify-between hover:border-ink/35">
+              <div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-canvas border border-hairline text-xs font-medium text-muted">
+                    <i data-lucide="zap" class="w-3.5 h-3.5 text-ink"></i>
+                    <span>Langganan Bulanan</span>
+                  </span>
+                  <button
+                    type="button"
+                    @click="openModal('polestar-4', 'Langganan EV Jangka Panjang')"
+                    aria-label="Pilih Langganan EV"
+                    class="touch-target w-11 h-11 rounded-full border border-hairline flex items-center justify-center text-ink group-hover:bg-ink group-hover:text-white transition-colors cursor-pointer"
+                  >
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 icon-react icon-react-diagonal"></i>
+                  </button>
+                </div>
+
+                <h3 class="mt-6 font-display text-2xl font-bold text-ink">
+                  Langganan Kendaraan Listrik Jangka Panjang (3–24 Bulan)
+                </h3>
+                <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed max-w-xl">
+                  Nikmati pengalaman berkendara mobil listrik generasi terbaru
+                  tanpa komitmen kredit jangka panjang, lengkap dengan servis
+                  berkala, asuransi, dan opsi tukar model setiap 6 bulan.
+                </p>
+              </div>
+
+              <div class="mt-8 pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.1em] text-muted block">Fleksibilitas Kontrak</span>
+                  <span class="font-display text-lg font-bold text-ink">Tukar Unit Setiap 6 Bulan</span>
+                </div>
+                <button
+                  type="button"
+                  @click="openModal('polestar-4', 'Langganan EV Jangka Panjang')"
+                  class="btn-sweep touch-target px-5 py-2.5 rounded-full bg-ink text-canvas text-xs font-semibold cursor-pointer"
+                >
+                  Lihat Paket Langganan
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           5. KOLEKSI ARMADA (INTERACTIVE FILTER + CLS=0 IMAGES)
+           ======================================================= -->
+      <section id="armada" class="reveal-group py-20 sm:py-28 px-4 sm:px-6 lg:px-10 border-t border-hairline">
+        <div class="mx-auto max-w-7xl">
+          <div class="reveal-item flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div class="max-w-2xl">
+              <span class="font-mono-tech text-xs uppercase tracking-[0.16em] text-muted">
+                Koleksi Armada Terkurasi
+              </span>
+              <h2 class="mt-3 font-display text-h2-fluid font-bold text-ink">
+                Armada Modern Siap Jalan Setiap Saat.
+              </h2>
+            </div>
+
+            <!-- Billing Switch (Harian vs Bulanan) -->
+            <div class="flex items-center gap-3">
+              <span class="text-xs text-muted">Tampilan Tarif:</span>
+              <div class="inline-flex p-1 rounded-full bg-white border border-hairline">
+                <button
+                  type="button"
+                  @click="billingMode = 'harian'"
+                  :class="billingMode === 'harian' ? 'bg-lime text-ink font-semibold' : 'text-muted hover:text-ink'"
+                  class="touch-target px-4 py-2 rounded-full text-xs transition-colors cursor-pointer"
+                >
+                  Harian
+                </button>
+                <button
+                  type="button"
+                  @click="billingMode = 'bulanan'"
+                  :class="billingMode === 'bulanan' ? 'bg-lime text-ink font-semibold' : 'text-muted hover:text-ink'"
+                  class="touch-target px-4 py-2 rounded-full text-xs transition-colors cursor-pointer"
+                >
+                  Bulanan
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Filter Bar (Touch-Friendly min 44px height) -->
+          <div class="mt-8 flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
+            <template x-for="cat in ['Semua', 'Listrik (EV)', 'SUV Eksekutif', 'MPV Premium', 'Sedan Bisnis']" :key="cat">
+              <button
+                type="button"
+                @click="fleetCategory = cat"
+                :class="fleetCategory === cat ? 'bg-ink text-canvas border-ink' : 'bg-white text-muted border-hairline hover:text-ink'"
+                class="touch-target shrink-0 px-4 py-2 rounded-full text-xs font-medium border transition-colors cursor-pointer"
+                x-text="cat"
+              ></button>
+            </template>
+          </div>
+
+          <!-- Responsive CSS Grid using auto-fit minmax (Zero rigid breakpoints) -->
+          <div class="mt-8 grid gap-6" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));">
+            <!-- Vehicle 1 -->
+            <article
+              x-show="fleetCategory === 'Semua' || fleetCategory === 'Listrik (EV)'"
+              class="card-gpu group rounded-2xl bg-white border border-hairline overflow-hidden flex flex-col justify-between hover:border-ink/35"
+            >
+              <div>
+                <div class="relative aspect-video bg-canvas overflow-hidden">
+                  <img
+                    src="images/fleet-ev-crossover.jpg"
+                    alt="Hyundai Ioniq 5 Signature Long Range berwarna perak titanium di studio KINETA"
+                    width="1344"
+                    height="756"
+                    loading="lazy"
+                    class="w-full h-full object-cover card-img-zoom"
+                  />
+                  <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-ink/85 backdrop-blur-md text-[11px] font-medium text-canvas">Listrik (EV)</span>
+                    <span class="px-2.5 py-1 rounded-full bg-lime text-[11px] font-semibold text-ink">Paling Diminati</span>
+                  </div>
+                </div>
+                <div class="p-6">
+                  <div class="text-xs font-medium text-muted">Crossover Elektrik Futuristik</div>
+                  <h3 class="mt-1 font-display text-lg font-bold text-ink">Hyundai Ioniq 5 Signature Long Range</h3>
+                  <div class="mt-4 grid grid-cols-3 gap-2 p-3 rounded-xl bg-canvas border border-hairline/80 text-xs">
+                    <div>
+                      <span class="text-[10px] text-muted block">Jarak Tempuh</span>
+                      <span class="font-semibold text-ink">481 km</span>
+                    </div>
+                    <div class="border-l border-hairline pl-2.5">
+                      <span class="text-[10px] text-muted block">0–100 km/j</span>
+                      <span class="font-semibold text-ink">7,4 dtk</span>
+                    </div>
+                    <div class="border-l border-hairline pl-2.5">
+                      <span class="text-[10px] text-muted block">Kapasitas</span>
+                      <span class="font-semibold text-ink">5 Kursi</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="px-6 pb-6 pt-4 border-t border-hairline flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] text-muted block" x-text="billingMode === 'harian' ? 'Tarif per hari' : 'Tarif per bulan'">Tarif per hari</span>
+                  <span class="font-display text-lg font-bold text-ink" x-text="billingMode === 'harian' ? 'Rp 1.350.000' : 'Rp 24.500.000'">Rp 1.350.000</span>
+                </div>
+                <button
+                  type="button"
+                  @click="openModal('ioniq-5')"
+                  class="btn-sweep touch-target inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-canvas text-xs font-medium cursor-pointer"
+                >
+                  <span>Detail &amp; Sewa</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 icon-react icon-react-diagonal"></i>
+                </button>
+              </div>
+            </article>
+
+            <!-- Vehicle 2 -->
+            <article
+              x-show="fleetCategory === 'Semua' || fleetCategory === 'Sedan Bisnis'"
+              class="card-gpu group rounded-2xl bg-white border border-hairline overflow-hidden flex flex-col justify-between hover:border-ink/35"
+            >
+              <div>
+                <div class="relative aspect-video bg-canvas overflow-hidden">
+                  <img
+                    src="images/fleet-sedan.jpg"
+                    alt="BYD Seal Performance AWD sedan listrik berwarna grafit gelap"
+                    width="1344"
+                    height="756"
+                    loading="lazy"
+                    class="w-full h-full object-cover card-img-zoom"
+                  />
+                  <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-ink/85 backdrop-blur-md text-[11px] font-medium text-canvas">Sedan Bisnis</span>
+                    <span class="px-2.5 py-1 rounded-full bg-lime text-[11px] font-semibold text-ink">Performa Tinggi</span>
+                  </div>
+                </div>
+                <div class="p-6">
+                  <div class="text-xs font-medium text-muted">Sedan Performa Aerodinamis</div>
+                  <h3 class="mt-1 font-display text-lg font-bold text-ink">BYD Seal Performance AWD</h3>
+                  <div class="mt-4 grid grid-cols-3 gap-2 p-3 rounded-xl bg-canvas border border-hairline/80 text-xs">
+                    <div>
+                      <span class="text-[10px] text-muted block">Jarak Tempuh</span>
+                      <span class="font-semibold text-ink">580 km</span>
+                    </div>
+                    <div class="border-l border-hairline pl-2.5">
+                      <span class="text-[10px] text-muted block">0–100 km/j</span>
+                      <span class="font-semibold text-ink">3,8 dtk</span>
+                    </div>
+                    <div class="border-l border-hairline pl-2.5">
+                      <span class="text-[10px] text-muted block">Kapasitas</span>
+                      <span class="font-semibold text-ink">5 Kursi</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="px-6 pb-6 pt-4 border-t border-hairline flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] text-muted block" x-text="billingMode === 'harian' ? 'Tarif per hari' : 'Tarif per bulan'">Tarif per hari</span>
+                  <span class="font-display text-lg font-bold text-ink" x-text="billingMode === 'harian' ? 'Rp 1.650.000' : 'Rp 29.800.000'">Rp 1.650.000</span>
+                </div>
+                <button
+                  type="button"
+                  @click="openModal('byd-seal')"
+                  class="btn-sweep touch-target inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-canvas text-xs font-medium cursor-pointer"
+                >
+                  <span>Detail &amp; Sewa</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 icon-react icon-react-diagonal"></i>
+                </button>
+              </div>
+            </article>
+
+            <!-- Vehicle 3 -->
+            <article
+              x-show="fleetCategory === 'Semua' || fleetCategory === 'MPV Premium'"
+              class="card-gpu group rounded-2xl bg-white border border-hairline overflow-hidden flex flex-col justify-between hover:border-ink/35"
+            >
+              <div>
+                <div class="relative aspect-video bg-canvas overflow-hidden">
+                  <img
+                    src="images/fleet-mpv.jpg"
+                    alt="Toyota Alphard 2.5 Hybrid Executive berwarna putih mutiara"
+                    width="1344"
+                    height="756"
+                    loading="lazy"
+                    class="w-full h-full object-cover card-img-zoom"
+                  />
+                  <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-ink/85 backdrop-blur-md text-[11px] font-medium text-canvas">MPV Premium</span>
+                    <span class="px-2.5 py-1 rounded-full bg-lime text-[11px] font-semibold text-ink">Favorit Korporat</span>
+                  </div>
+                </div>
+                <div class="p-6">
+                  <div class="text-xs font-medium text-muted">Lounge Eksekutif Bergerak</div>
+                  <h3 class="mt-1 font-display text-lg font-bold text-ink">Toyota Alphard 2.5 Hybrid Executive</h3>
+                  <div class="mt-4 grid grid-cols-3 gap-2 p-3 rounded-xl bg-canvas border border-hairline/80 text-xs">
+                    <div>
+                      <span class="text-[10px] text-muted block">Jarak Tempuh</span>
+                      <span class="font-semibold text-ink">950+ km</span>
+                    </div>
+                    <div class="border-l border-hairline pl-2.5">
+                      <span class="text-[10px] text-muted block">0–100 km/j</span>
+                      <span class="font-semibold text-ink">8,9 dtk</span>
+                    </div>
+                    <div class="border-l border-hairline pl-2.5">
+                      <span class="text-[10px] text-muted block">Kapasitas</span>
+                      <span class="font-semibold text-ink">7 Kursi</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="px-6 pb-6 pt-4 border-t border-hairline flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] text-muted block" x-text="billingMode === 'harian' ? 'Tarif per hari' : 'Tarif per bulan'">Tarif per hari</span>
+                  <span class="font-display text-lg font-bold text-ink" x-text="billingMode === 'harian' ? 'Rp 2.450.000' : 'Rp 44.000.000'">Rp 2.450.000</span>
+                </div>
+                <button
+                  type="button"
+                  @click="openModal('alphard-hev')"
+                  class="btn-sweep touch-target inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-canvas text-xs font-medium cursor-pointer"
+                >
+                  <span>Detail &amp; Sewa</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 icon-react icon-react-diagonal"></i>
+                </button>
+              </div>
+            </article>
+
+            <!-- Vehicle 4 -->
+            <article
+              x-show="fleetCategory === 'Semua' || fleetCategory === 'SUV Eksekutif'"
+              class="card-gpu group rounded-2xl bg-white border border-hairline overflow-hidden flex flex-col justify-between hover:border-ink/35"
+            >
+              <div>
+                <div class="relative aspect-video bg-canvas overflow-hidden">
+                  <img
+                    src="images/fleet-suv.jpg"
+                    alt="KIA EV9 GT-Line Flagship SUV listrik berwarna hijau sage gelap"
+                    width="1344"
+                    height="756"
+                    loading="lazy"
+                    class="w-full h-full object-cover card-img-zoom"
+                  />
+                  <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-ink/85 backdrop-blur-md text-[11px] font-medium text-canvas">SUV Eksekutif</span>
+                    <span class="px-2.5 py-1 rounded-full bg-lime text-[11px] font-semibold text-ink">Flagship</span>
+                  </div>
+                </div>
+                <div class="p-6">
+                  <div class="text-xs font-medium text-muted">SUV Elektrik 3-Baris Berkarakter</div>
+                  <h3 class="mt-1 font-display text-lg font-bold text-ink">KIA EV9 GT-Line Flagship SUV</h3>
+                  <div class="mt-4 grid grid-cols-3 gap-2 p-3 rounded-xl bg-canvas border border-hairline/80 text-xs">
+                    <div>
+                      <span class="text-[10px] text-muted block">Jarak Tempuh</span>
+                      <span class="font-semibold text-ink">497 km</span>
+                    </div>
+                    <div class="border-l border-hairline pl-2.5">
+                      <span class="text-[10px] text-muted block">0–100 km/j</span>
+                      <span class="font-semibold text-ink">5,3 dtk</span>
+                    </div>
+                    <div class="border-l border-hairline pl-2.5">
+                      <span class="text-[10px] text-muted block">Kapasitas</span>
+                      <span class="font-semibold text-ink">6 Kursi</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="px-6 pb-6 pt-4 border-t border-hairline flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] text-muted block" x-text="billingMode === 'harian' ? 'Tarif per hari' : 'Tarif per bulan'">Tarif per hari</span>
+                  <span class="font-display text-lg font-bold text-ink" x-text="billingMode === 'harian' ? 'Rp 2.850.000' : 'Rp 51.000.000'">Rp 2.850.000</span>
+                </div>
+                <button
+                  type="button"
+                  @click="openModal('kia-ev9')"
+                  class="btn-sweep touch-target inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-canvas text-xs font-medium cursor-pointer"
+                >
+                  <span>Detail &amp; Sewa</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 icon-react icon-react-diagonal"></i>
+                </button>
+              </div>
+            </article>
+
+            <!-- Vehicle 5 -->
+            <article
+              x-show="fleetCategory === 'Semua' || fleetCategory === 'MPV Premium'"
+              class="card-gpu group rounded-2xl bg-white border border-hairline overflow-hidden flex flex-col justify-between hover:border-ink/35"
+            >
+              <div>
+                <div class="relative aspect-video bg-canvas overflow-hidden">
+                  <img
+                    src="images/fleet-mpv.jpg"
+                    alt="Denza D9 Electric Executive MPV listrik jarak jauh"
+                    width="1344"
+                    height="756"
+                    loading="lazy"
+                    class="w-full h-full object-cover card-img-zoom"
+                  />
+                  <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-ink/85 backdrop-blur-md text-[11px] font-medium text-canvas">MPV Premium</span>
+                    <span class="px-2.5 py-1 rounded-full bg-lime text-[11px] font-semibold text-ink">Armada Baru</span>
+                  </div>
+                </div>
+                <div class="p-6">
+                  <div class="text-xs font-medium text-muted">MPV Listrik Jarak Jauh</div>
+                  <h3 class="mt-1 font-display text-lg font-bold text-ink">Denza D9 Electric Executive MPV</h3>
+                  <div class="mt-4 grid grid-cols-3 gap-2 p-3 rounded-xl bg-canvas border border-hairline/80 text-xs">
+                    <div>
+                      <span class="text-[10px] text-muted block">Jarak Tempuh</span>
+                      <span class="font-semibold text-ink">600 km</span>
+                    </div>
+                    <div class="border-l border-hairline pl-2.5">
+                      <span class="text-[10px] text-muted block">0–100 km/j</span>
+                      <span class="font-semibold text-ink">6,9 dtk</span>
+                    </div>
+                    <div class="border-l border-hairline pl-2.5">
+                      <span class="text-[10px] text-muted block">Kapasitas</span>
+                      <span class="font-semibold text-ink">7 Kursi</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="px-6 pb-6 pt-4 border-t border-hairline flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] text-muted block" x-text="billingMode === 'harian' ? 'Tarif per hari' : 'Tarif per bulan'">Tarif per hari</span>
+                  <span class="font-display text-lg font-bold text-ink" x-text="billingMode === 'harian' ? 'Rp 2.200.000' : 'Rp 39.500.000'">Rp 2.200.000</span>
+                </div>
+                <button
+                  type="button"
+                  @click="openModal('denza-d9')"
+                  class="btn-sweep touch-target inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-canvas text-xs font-medium cursor-pointer"
+                >
+                  <span>Detail &amp; Sewa</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 icon-react icon-react-diagonal"></i>
+                </button>
+              </div>
+            </article>
+
+            <!-- Vehicle 6 -->
+            <article
+              x-show="fleetCategory === 'Semua' || fleetCategory === 'Listrik (EV)'"
+              class="card-gpu group rounded-2xl bg-white border border-hairline overflow-hidden flex flex-col justify-between hover:border-ink/35"
+            >
+              <div>
+                <div class="relative aspect-video bg-canvas overflow-hidden">
+                  <img
+                    src="images/fleet-ev-crossover.jpg"
+                    alt="Polestar 4 Long Range Dual Motor SUV Coupe listrik"
+                    width="1344"
+                    height="756"
+                    loading="lazy"
+                    class="w-full h-full object-cover card-img-zoom"
+                  />
+                  <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-ink/85 backdrop-blur-md text-[11px] font-medium text-canvas">Listrik (EV)</span>
+                    <span class="px-2.5 py-1 rounded-full bg-lime text-[11px] font-semibold text-ink">Edisi Kurasi</span>
+                  </div>
+                </div>
+                <div class="p-6">
+                  <div class="text-xs font-medium text-muted">SUV Coupé Minimalis Nordik</div>
+                  <h3 class="mt-1 font-display text-lg font-bold text-ink">Polestar 4 Long Range Dual Motor</h3>
+                  <div class="mt-4 grid grid-cols-3 gap-2 p-3 rounded-xl bg-canvas border border-hairline/80 text-xs">
+                    <div>
+                      <span class="text-[10px] text-muted block">Jarak Tempuh</span>
+                      <span class="font-semibold text-ink">590 km</span>
+                    </div>
+                    <div class="border-l border-hairline pl-2.5">
+                      <span class="text-[10px] text-muted block">0–100 km/j</span>
+                      <span class="font-semibold text-ink">3,8 dtk</span>
+                    </div>
+                    <div class="border-l border-hairline pl-2.5">
+                      <span class="text-[10px] text-muted block">Kapasitas</span>
+                      <span class="font-semibold text-ink">5 Kursi</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="px-6 pb-6 pt-4 border-t border-hairline flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] text-muted block" x-text="billingMode === 'harian' ? 'Tarif per hari' : 'Tarif per bulan'">Tarif per hari</span>
+                  <span class="font-display text-lg font-bold text-ink" x-text="billingMode === 'harian' ? 'Rp 2.100.000' : 'Rp 37.900.000'">Rp 2.100.000</span>
+                </div>
+                <button
+                  type="button"
+                  @click="openModal('polestar-4')"
+                  class="btn-sweep touch-target inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-canvas text-xs font-medium cursor-pointer"
+                >
+                  <span>Detail &amp; Sewa</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 icon-react icon-react-diagonal"></i>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           6. INOVASI & TEKNOLOGI (DARK ARCHITECTURAL STAGE)
+           ======================================================= -->
+      <section id="inovasi" class="reveal-group py-12 sm:py-16 px-4 sm:px-6 lg:px-10">
+        <div class="mx-auto max-w-7xl rounded-2xl sm:rounded-3xl bg-ink text-canvas p-7 sm:p-12 lg:p-14 border border-ink">
+          <div class="reveal-item flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-white/12">
+            <div class="max-w-2xl">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/8 border border-white/15 text-xs font-medium text-lime">
+                <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                <span>Inovasi &amp; Teknologi KINETA OS</span>
+              </span>
+              <h2 class="mt-4 font-display text-h2-fluid font-bold">
+                Kendali Penuh Armada dalam Satu Platform Cerdas.
+              </h2>
+            </div>
+            <p class="text-sm sm:text-base text-hairline/75 leading-relaxed max-w-md">
+              Platform perangkat lunak internal kami mengotomatiskan verifikasi
+              dokumen, kunci pintar, dan diagnostik baterai secara real-time.
+            </p>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <!-- Left Interactive Module Buttons -->
+            <div class="lg:col-span-6 space-y-3 reveal-item">
+              <button
+                type="button"
+                @click="activeTechIndex = 0"
+                :class="activeTechIndex === 0 ? 'bg-white/10 border-lime/65' : 'bg-white/[0.03] border-white/12 hover:bg-white/[0.06]'"
+                class="w-full text-left rounded-2xl p-5 sm:p-6 border transition-colors cursor-pointer"
+              >
+                <div class="flex items-center gap-3.5">
+                  <span
+                    :class="activeTechIndex === 0 ? 'bg-lime text-ink' : 'bg-white/10 text-canvas'"
+                    class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors"
+                  >
+                    <i data-lucide="smartphone" class="w-5 h-5"></i>
+                  </span>
+                  <div>
+                    <span class="font-mono-tech text-[11px] text-lime block">MODUL 01</span>
+                    <h3 class="font-display text-base sm:text-lg font-semibold text-white">
+                      Pemesanan Instan &amp; Verifikasi Biometrik
+                    </h3>
+                  </div>
+                </div>
+                <p class="mt-3 text-sm text-hairline/75 leading-relaxed">
+                  Sinkronisasi e-KTP &amp; SIM A terenkripsi tanpa penahanan
+                  dokumen asli. Persetujuan kontrak selesai dalam hitungan detik.
+                </p>
+              </button>
+
+              <button
+                type="button"
+                @click="activeTechIndex = 1"
+                :class="activeTechIndex === 1 ? 'bg-white/10 border-lime/65' : 'bg-white/[0.03] border-white/12 hover:bg-white/[0.06]'"
+                class="w-full text-left rounded-2xl p-5 sm:p-6 border transition-colors cursor-pointer"
+              >
+                <div class="flex items-center gap-3.5">
+                  <span
+                    :class="activeTechIndex === 1 ? 'bg-lime text-ink' : 'bg-white/10 text-canvas'"
+                    class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors"
+                  >
+                    <i data-lucide="lock" class="w-5 h-5"></i>
+                  </span>
+                  <div>
+                    <span class="font-mono-tech text-[11px] text-lime block">MODUL 02</span>
+                    <h3 class="font-display text-base sm:text-lg font-semibold text-white">
+                      Kunci Digital NFC/BLE &amp; Akses Tanpa Kontak
+                    </h3>
+                  </div>
+                </div>
+                <p class="mt-3 text-sm text-hairline/75 leading-relaxed">
+                  Buka kunci dan aktifkan pra-pendinginan kabin langsung dari
+                  smartphone, termasuk di area parkir bawah tanah tanpa sinyal.
+                </p>
+              </button>
+
+              <button
+                type="button"
+                @click="activeTechIndex = 2"
+                :class="activeTechIndex === 2 ? 'bg-white/10 border-lime/65' : 'bg-white/[0.03] border-white/12 hover:bg-white/[0.06]'"
+                class="w-full text-left rounded-2xl p-5 sm:p-6 border transition-colors cursor-pointer"
+              >
+                <div class="flex items-center gap-3.5">
+                  <span
+                    :class="activeTechIndex === 2 ? 'bg-lime text-ink' : 'bg-white/10 text-canvas'"
+                    class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors"
+                  >
+                    <i data-lucide="activity" class="w-5 h-5"></i>
+                  </span>
+                  <div>
+                    <span class="font-mono-tech text-[11px] text-lime block">MODUL 03</span>
+                    <h3 class="font-display text-base sm:text-lg font-semibold text-white">
+                      Telemetri Prediktif &amp; Integrasi Peta SPKLU
+                    </h3>
+                  </div>
+                </div>
+                <p class="mt-3 text-sm text-hairline/75 leading-relaxed">
+                  Pemantauan 128 parameter teknis setiap detik guna memastikan
+                  kesehatan baterai optimal dan navigasi pengisian cepat terdekat.
+                </p>
+              </button>
+            </div>
+
+            <!-- Right Cockpit Visual + Dynamic Telemetry Card -->
+            <div class="lg:col-span-6 reveal-item">
+              <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-[#151816]">
+                <img
+                  src="images/tech-cockpit.jpg"
+                  alt="Kabin digital futuristik KINETA dengan layar telemetri dan kunci smartphone"
+                  width="1344"
+                  height="756"
+                  loading="lazy"
+                  class="w-full aspect-video object-cover"
+                />
+                <div class="p-5 sm:p-6 bg-ink/95 border-t border-white/12">
+                  <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <div class="flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-wider text-lime">
+                        <span class="w-2 h-2 rounded-full bg-lime"></span>
+                        <span x-text="'Telemetri Aktif · Modul ' + currentTech.step">Telemetri Aktif · Modul 01</span>
+                      </div>
+                      <div class="mt-1 text-xs text-hairline/75" x-text="currentTech.telemetryLabel">
+                        Waktu Persetujuan Rata-Rata
+                      </div>
+                    </div>
+                    <div
+                      class="px-4 py-2 rounded-xl bg-lime text-ink font-mono-tech text-base sm:text-lg font-bold"
+                      x-text="currentTech.telemetryValue"
+                    >
+                      42 Detik
+                    </div>
+                  </div>
+
+                  <div class="mt-4 pt-3 border-t border-white/10 grid grid-cols-3 gap-3 text-xs">
+                    <div>
+                      <span class="text-hairline/55 block text-[10px]">Kondisi Baterai</span>
+                      <span class="font-medium text-white" x-text="currentTech.battery">98,6% SoH</span>
+                    </div>
+                    <div>
+                      <span class="text-hairline/55 block text-[10px]">Suhu Kabin</span>
+                      <span class="font-medium text-white" x-text="currentTech.climate">21,0° C Siap</span>
+                    </div>
+                    <div>
+                      <span class="text-hairline/55 block text-[10px]">Status Sistem</span>
+                      <span class="font-medium text-lime" x-text="currentTech.keyStatus">e-KYC Terverifikasi</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           7. ROADMAP PROSES BISNIS PENYEWAAN MOBIL (#peta-jalan)
+           ======================================================= -->
+      <section id="peta-jalan" class="reveal-group py-20 sm:py-28 px-4 sm:px-6 lg:px-10">
+        <div class="mx-auto max-w-7xl">
+          <div class="reveal-item flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <div class="max-w-2xl">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-hairline text-xs font-medium text-muted">
+                <i data-lucide="git-commit-horizontal" class="w-3.5 h-3.5 text-ink"></i>
+                <span>Roadmap Proses Bisnis Penyewaan</span>
+              </span>
+              <h2 class="mt-4 font-display text-h2-fluid font-bold text-ink">
+                Dari Reservasi hingga Pengembalian dalam 6 Tahap Terukur.
+              </h2>
+            </div>
+            <p class="text-sm sm:text-base text-muted leading-relaxed max-w-md">
+              Setiap tahapan alur sewa kami dirancang bebas hambatan agar Anda
+              dapat langsung berkendara dengan kepastian hukum, teknis, dan
+              finansial.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <!-- Left Sticky Interactive Process Inspector (5 Columns) -->
+            <aside class="lg:col-span-5 lg:sticky lg:top-24 rounded-2xl bg-white border border-hairline p-6 sm:p-8">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-mono-tech text-xs font-semibold px-3 py-1 rounded-full bg-canvas border border-hairline text-ink" x-text="'TAHAP ' + currentRoadmap.code + ' / 06'">
+                  TAHAP 01 / 06
+                </span>
+                <span class="font-mono-tech text-xs font-semibold px-3 py-1 rounded-full bg-lime text-ink" x-text="'SLA: ' + currentRoadmap.sla">
+                  SLA: ± 60 Detik
+                </span>
+              </div>
+
+              <!-- GPU-Accelerated Progress Bar (scaleX ONLY) -->
+              <div class="mt-5 h-1.5 w-full rounded-full bg-canvas overflow-hidden">
+                <div
+                  class="progress-bar-gpu h-full w-full bg-lime rounded-full"
+                  :style="'transform: scaleX(' + roadmapScaleX + ')'"
+                ></div>
+              </div>
+
+              <div class="mt-6">
+                <div class="text-xs font-medium uppercase tracking-[0.12em] text-muted" x-text="currentRoadmap.phase">
+                  Pra-Reservasi
+                </div>
+                <h3 class="mt-1.5 font-display text-2xl font-bold text-ink" x-text="currentRoadmap.title">
+                  Pemilihan Armada &amp; Simulasi Tarif Instan
+                </h3>
+                <p class="mt-3 text-sm text-muted leading-relaxed" x-text="currentRoadmap.summary">
+                  Pelanggan memilih kategori kendaraan, durasi sewa, titik serah terima, serta skema lepas kunci atau pengemudi dengan rincian biaya transparan.
+                </p>
+
+                <div class="mt-5 pt-5 border-t border-hairline">
+                  <div class="text-[11px] font-mono-tech uppercase tracking-wider text-muted">
+                    Checklist Aktivitas Tahap Ini
+                  </div>
+                  <ul class="mt-3 space-y-2.5">
+                    <template x-for="item in currentRoadmap.checklist" :key="item">
+                      <li class="flex items-start gap-2.5 text-sm text-ink">
+                        <span class="mt-1 w-4 h-4 rounded-full bg-lime/35 flex items-center justify-center shrink-0">
+                          <span class="w-1.5 h-1.5 rounded-full bg-ink"></span>
+                        </span>
+                        <span x-text="item"></span>
+                      </li>
+                    </template>
+                  </ul>
+                </div>
+
+                <div class="mt-6 pt-5 border-t border-hairline flex items-center justify-between gap-3">
+                  <div class="text-xs text-muted">
+                    Penanggung Jawab: <strong class="text-ink" x-text="currentRoadmap.owner">Pelanggan via Web / Aplikasi</strong>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button
+                      type="button"
+                      @click="activeRoadmapStep = activeRoadmapStep > 1 ? activeRoadmapStep - 1 : 6"
+                      aria-label="Tahap sebelumnya"
+                      class="touch-target w-11 h-11 rounded-full bg-canvas border border-hairline flex items-center justify-center text-ink hover:bg-ink hover:text-white transition-colors cursor-pointer"
+                    >
+                      <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                    <button
+                      type="button"
+                      @click="activeRoadmapStep = activeRoadmapStep < 6 ? activeRoadmapStep + 1 : 1"
+                      aria-label="Tahap berikutnya"
+                      class="touch-target w-11 h-11 rounded-full bg-ink text-canvas flex items-center justify-center hover:bg-lime hover:text-ink transition-colors cursor-pointer"
+                    >
+                      <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Right Interactive 6-Stage Business Process Timeline (7 Columns, All Static HTML for SEO) -->
+            <div id="roadmap-steps-list" class="lg:col-span-7 relative pl-8 sm:pl-12 space-y-4">
+              <!-- Hairline Base Track -->
+              <div class="absolute left-3 sm:left-4 top-4 bottom-4 w-[2px] bg-hairline"></div>
+              <!-- GPU Scroll-Scrubbed Lime Line (scaleY ONLY) -->
+              <div
+                id="roadmap-progress-line"
+                class="progress-line-vertical absolute left-3 sm:left-4 top-4 bottom-4 w-[2px] bg-lime"
+              ></div>
+
+              <!-- Stage 01 -->
+              <article
+                @click="setRoadmapStep(1)"
+                :class="activeRoadmapStep === 1 ? 'border-ink bg-white' : 'border-hairline bg-white/80 hover:bg-white'"
+                class="reveal-item card-gpu relative rounded-2xl border p-5 sm:p-6 cursor-pointer"
+              >
+                <span
+                  :class="activeRoadmapStep === 1 ? 'bg-lime border-ink text-ink' : 'bg-canvas border-muted/50 text-ink'"
+                  class="absolute -left-[29px] sm:-left-[41px] top-6 w-5 h-5 rounded-full border-2 flex items-center justify-center font-mono-tech text-[9px] font-bold"
+                >1</span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono-tech text-xs text-muted">TAHAP 01 · PRA-RESERVASI</span>
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-canvas border border-hairline text-ink">± 60 Detik</span>
+                </div>
+                <h3 class="mt-2 font-display text-lg font-bold text-ink">
+                  Pemilihan Armada &amp; Simulasi Tarif Instan
+                </h3>
+                <p class="mt-1.5 text-sm text-muted leading-relaxed">
+                  Tentukan kategori unit, tanggal sewa, hub pengambilan, dan mode lepas kunci atau pengemudi dengan estimasi harga langsung.
+                </p>
+              </article>
+
+              <!-- Stage 02 -->
+              <article
+                @click="setRoadmapStep(2)"
+                :class="activeRoadmapStep === 2 ? 'border-ink bg-white' : 'border-hairline bg-white/80 hover:bg-white'"
+                class="reveal-item card-gpu relative rounded-2xl border p-5 sm:p-6 cursor-pointer"
+              >
+                <span
+                  :class="activeRoadmapStep === 2 ? 'bg-lime border-ink text-ink' : 'bg-canvas border-muted/50 text-ink'"
+                  class="absolute -left-[29px] sm:-left-[41px] top-6 w-5 h-5 rounded-full border-2 flex items-center justify-center font-mono-tech text-[9px] font-bold"
+                >2</span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono-tech text-xs text-muted">TAHAP 02 · VERIFIKASI DIGITAL</span>
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-canvas border border-hairline text-ink">± 90 Detik</span>
+                </div>
+                <h3 class="mt-2 font-display text-lg font-bold text-ink">
+                  Verifikasi Identitas Elektronik (e-KYC)
+                </h3>
+                <p class="mt-1.5 text-sm text-muted leading-relaxed">
+                  Validasi e-KTP dan SIM A secara daring dengan pencocokan biometrik terenkripsi tanpa perlu menitipkan dokumen fisik.
+                </p>
+              </article>
+
+              <!-- Stage 03 -->
+              <article
+                @click="setRoadmapStep(3)"
+                :class="activeRoadmapStep === 3 ? 'border-ink bg-white' : 'border-hairline bg-white/80 hover:bg-white'"
+                class="reveal-item card-gpu relative rounded-2xl border p-5 sm:p-6 cursor-pointer"
+              >
+                <span
+                  :class="activeRoadmapStep === 3 ? 'bg-lime border-ink text-ink' : 'bg-canvas border-muted/50 text-ink'"
+                  class="absolute -left-[29px] sm:-left-[41px] top-6 w-5 h-5 rounded-full border-2 flex items-center justify-center font-mono-tech text-[9px] font-bold"
+                >3</span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono-tech text-xs text-muted">TAHAP 03 · KESEPAKATAN &amp; PEMBAYARAN</span>
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-canvas border border-hairline text-ink">Instan</span>
+                </div>
+                <h3 class="mt-2 font-display text-lg font-bold text-ink">
+                  Kontrak Digital &amp; Pembayaran Terintegrasi
+                </h3>
+                <p class="mt-1.5 text-sm text-muted leading-relaxed">
+                  Persetujuan perjanjian sewa elektronik disertai pembayaran via Virtual Account, QRIS, kartu korporat, atau termin B2B.
+                </p>
+              </article>
+
+              <!-- Stage 04 -->
+              <article
+                @click="setRoadmapStep(4)"
+                :class="activeRoadmapStep === 4 ? 'border-ink bg-white' : 'border-hairline bg-white/80 hover:bg-white'"
+                class="reveal-item card-gpu relative rounded-2xl border p-5 sm:p-6 cursor-pointer"
+              >
+                <span
+                  :class="activeRoadmapStep === 4 ? 'bg-lime border-ink text-ink' : 'bg-canvas border-muted/50 text-ink'"
+                  class="absolute -left-[29px] sm:-left-[41px] top-6 w-5 h-5 rounded-full border-2 flex items-center justify-center font-mono-tech text-[9px] font-bold"
+                >4</span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono-tech text-xs text-muted">TAHAP 04 · PRA-JALAN &amp; SERAH TERIMA</span>
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-lime text-ink">&lt; 3 Menit</span>
+                </div>
+                <h3 class="mt-2 font-display text-lg font-bold text-ink">
+                  Audit 64-Titik &amp; Aktivasi Kunci Digital
+                </h3>
+                <p class="mt-1.5 text-sm text-muted leading-relaxed">
+                  Inspeksi teknis menyeluruh dengan daya baterai &gt;90%, dokumentasi foto 360°, serta pengiriman Kunci Digital ke ponsel Anda.
+                </p>
+              </article>
+
+              <!-- Stage 05 -->
+              <article
+                @click="setRoadmapStep(5)"
+                :class="activeRoadmapStep === 5 ? 'border-ink bg-white' : 'border-hairline bg-white/80 hover:bg-white'"
+                class="reveal-item card-gpu relative rounded-2xl border p-5 sm:p-6 cursor-pointer"
+              >
+                <span
+                  :class="activeRoadmapStep === 5 ? 'bg-lime border-ink text-ink' : 'bg-canvas border-muted/50 text-ink'"
+                  class="absolute -left-[29px] sm:-left-[41px] top-6 w-5 h-5 rounded-full border-2 flex items-center justify-center font-mono-tech text-[9px] font-bold"
+                >5</span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono-tech text-xs text-muted">TAHAP 05 · SELAMA MASA SEWA</span>
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-canvas border border-hairline text-ink">Siaga 24/7</span>
+                </div>
+                <h3 class="mt-2 font-display text-lg font-bold text-ink">
+                  Perjalanan Aktif &amp; Dukungan Telemetri 24/7
+                </h3>
+                <p class="mt-1.5 text-sm text-muted leading-relaxed">
+                  Pemantauan kesehatan kendaraan real-time, akses lokasi pengisian daya SPKLU mitra, dan jaminan unit pengganti dalam 2 jam.
+                </p>
+              </article>
+
+              <!-- Stage 06 -->
+              <article
+                @click="setRoadmapStep(6)"
+                :class="activeRoadmapStep === 6 ? 'border-ink bg-white' : 'border-hairline bg-white/80 hover:bg-white'"
+                class="reveal-item card-gpu relative rounded-2xl border p-5 sm:p-6 cursor-pointer"
+              >
+                <span
+                  :class="activeRoadmapStep === 6 ? 'bg-lime border-ink text-ink' : 'bg-canvas border-muted/50 text-ink'"
+                  class="absolute -left-[29px] sm:-left-[41px] top-6 w-5 h-5 rounded-full border-2 flex items-center justify-center font-mono-tech text-[9px] font-bold"
+                >6</span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono-tech text-xs text-muted">TAHAP 06 · PASCA-SEWA</span>
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-canvas border border-hairline text-ink">± 5 Menit</span>
+                </div>
+                <h3 class="mt-2 font-display text-lg font-bold text-ink">
+                  Pengembalian Fleksibel &amp; Rilis Deposit Otomatis
+                </h3>
+                <p class="mt-1.5 text-sm text-muted leading-relaxed">
+                  Kembalikan di hub terdekat atau via layanan jemput, dapatkan berita acara kondisi digital, laporan emisi CO₂, dan rilis deposit instan.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           8. KEBERLANJUTAN & EKSPANSI JARINGAN
+           ======================================================= -->
+      <section id="keberlanjutan" class="reveal-group py-20 sm:py-28 px-4 sm:px-6 lg:px-10 border-t border-hairline">
+        <div class="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div class="lg:col-span-5 reveal-item">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-hairline text-xs font-medium text-muted">
+              <i data-lucide="leaf" class="w-3.5 h-3.5 text-ink"></i>
+              <span>Keberlanjutan &amp; Pertumbuhan</span>
+            </span>
+            <h2 class="mt-4 font-display text-h2-fluid font-bold text-ink">
+              Ekspansi Layanan Selaras Target Nol-Emisi.
+            </h2>
+            <p class="mt-4 text-base text-muted leading-relaxed">
+              Setiap kilometer perjalanan listrik bersama KINETA mempercepat
+              penurunan polusi perkotaan dan memperluas infrastruktur pengisian
+              daya di koridor ekonomi Indonesia.
+            </p>
+
+            <!-- City Expansion Grid -->
+            <div class="mt-8 rounded-2xl bg-white border border-hairline p-6">
+              <div class="flex items-center justify-between pb-4 border-b border-hairline">
+                <span class="text-sm font-semibold text-ink">Jaringan Hub Indonesia</span>
+                <span class="font-mono-tech text-[11px] text-muted">2026–2027</span>
+              </div>
+              <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="rounded-xl bg-canvas border border-hairline/80 p-3.5 flex items-center justify-between">
+                  <div>
+                    <div class="font-semibold text-ink">Jabodetabek</div>
+                    <div class="text-muted mt-0.5">14 Hub Aktif</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-lime/30 text-ink font-semibold">260+ Unit</span>
+                </div>
+                <div class="rounded-xl bg-canvas border border-hairline/80 p-3.5 flex items-center justify-between">
+                  <div>
+                    <div class="font-semibold text-ink">Bandung Raya</div>
+                    <div class="text-muted mt-0.5">4 Hub Aktif</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-lime/30 text-ink font-semibold">65+ Unit</span>
+                </div>
+                <div class="rounded-xl bg-canvas border border-hairline/80 p-3.5 flex items-center justify-between">
+                  <div>
+                    <div class="font-semibold text-ink">Surabaya &amp; Bali</div>
+                    <div class="text-muted mt-0.5">14 Hub Aktif</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-lime/30 text-ink font-semibold">195+ Unit</span>
+                </div>
+                <div class="rounded-xl bg-canvas border border-hairline/80 p-3.5 flex items-center justify-between">
+                  <div>
+                    <div class="font-semibold text-ink">Medan &amp; IKN</div>
+                    <div class="text-muted mt-0.5">Ekspansi 2027</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-white border border-hairline text-muted font-medium">Zona EV</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-5">
+            <article class="reveal-item card-gpu rounded-2xl bg-white border border-hairline p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-6">
+              <div class="sm:w-48 shrink-0">
+                <div class="font-display text-4xl sm:text-5xl font-bold text-ink">1.420</div>
+                <span class="mt-2 inline-block px-2.5 py-0.5 rounded-full bg-ink text-lime font-mono-tech text-xs font-semibold">Ton CO₂</span>
+              </div>
+              <div class="sm:border-l sm:border-hairline sm:pl-6">
+                <h3 class="font-display text-lg font-bold text-ink">Emisi Karbon Berhasil Dihindari</h3>
+                <p class="mt-1.5 text-sm text-muted leading-relaxed">
+                  Akumulasi penghematan karbon dari seluruh armada listrik KINETA dibandingkan konsumsi kendaraan bahan bakar fosil setara.
+                </p>
+              </div>
+            </article>
+
+            <article class="reveal-item card-gpu rounded-2xl bg-white border border-hairline p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-6">
+              <div class="sm:w-48 shrink-0">
+                <div class="font-display text-4xl sm:text-5xl font-bold text-ink">38</div>
+                <span class="mt-2 inline-block px-2.5 py-0.5 rounded-full bg-ink text-lime font-mono-tech text-xs font-semibold">Titik Hub</span>
+              </div>
+              <div class="sm:border-l sm:border-hairline sm:pl-6">
+                <h3 class="font-display text-lg font-bold text-ink">Stasiun Pengisian Daya Mandiri &amp; Mitra</h3>
+                <p class="mt-1.5 text-sm text-muted leading-relaxed">
+                  Terintegrasi di kawasan perkantoran, bandara internasional, dan gerbang tol utama sepanjang koridor Jawa–Bali.
+                </p>
+              </div>
+            </article>
+
+            <article class="reveal-item card-gpu rounded-2xl bg-white border border-hairline p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-6">
+              <div class="sm:w-48 shrink-0">
+                <div class="font-display text-4xl sm:text-5xl font-bold text-ink">100%</div>
+                <span class="mt-2 inline-block px-2.5 py-0.5 rounded-full bg-ink text-lime font-mono-tech text-xs font-semibold">Tersertifikasi</span>
+              </div>
+              <div class="sm:border-l sm:border-hairline sm:pl-6">
+                <h3 class="font-display text-lg font-bold text-ink">Audit Daur Ulang &amp; Siklus Baterai</h3>
+                <p class="mt-1.5 text-sm text-muted leading-relaxed">
+                  Bermitra dengan pengelola baterai resmi nasional untuk menjamin siklus hidup komponen kendaraan listrik yang bertanggung jawab.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           9. INTEGRASI MEDIA SOSIAL (ASYMMETRIC 6/3/3 EDITORIAL)
+           ======================================================= -->
+      <section id="sosial" class="reveal-group py-20 sm:py-28 px-4 sm:px-6 lg:px-10 border-t border-hairline">
+        <div class="mx-auto max-w-7xl">
+          <div class="reveal-item flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <div class="max-w-2xl">
+              <span class="font-mono-tech text-xs uppercase tracking-[0.16em] text-muted">
+                Komunitas &amp; Media Sosial
+              </span>
+              <h2 class="mt-3 font-display text-h2-fluid font-bold text-ink">
+                Terhubung Langsung dengan Ekosistem KINETA.
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="https://instagram.com" target="_blank" rel="noreferrer" class="touch-target inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-hairline text-xs font-medium text-ink hover:bg-ink hover:text-white transition-colors">
+                <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                <span>Instagram</span>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="touch-target inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-hairline text-xs font-medium text-ink hover:bg-ink hover:text-white transition-colors">
+                <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://tiktok.com" target="_blank" rel="noreferrer" class="touch-target inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-hairline text-xs font-medium text-ink hover:bg-ink hover:text-white transition-colors">
+                <i data-lucide="play-square" class="w-3.5 h-3.5"></i>
+                <span>TikTok</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Asymmetric 6 + 3 + 3 Editorial Social Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
+            <article class="reveal-item card-gpu group lg:col-span-6 rounded-2xl bg-white border border-hairline overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative aspect-video bg-canvas overflow-hidden">
+                  <img
+                    src="images/hero-ev.jpg"
+                    alt="Peluncuran unit SUV listrik flagship terbaru di KINETA Hub SCBD Jakarta"
+                    width="1344"
+                    height="756"
+                    loading="lazy"
+                    class="w-full h-full object-cover card-img-zoom"
+                  />
+                  <span class="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/92 backdrop-blur-md text-[11px] font-semibold text-ink border border-hairline">
+                    <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                    <span>@kineta.mobilitas</span>
+                  </span>
+                </div>
+                <div class="p-6">
+                  <div class="text-xs text-muted">Peluncuran Armada · 2 hari lalu</div>
+                  <h3 class="mt-2 font-display text-xl font-bold text-ink">
+                    Unit Flagship Terbaru Kini Tersedia di KINETA Hub SCBD
+                  </h3>
+                  <p class="mt-2 text-sm text-muted leading-relaxed">
+                    Menyambut pengiriman perdana batch Q4 untuk reservasi harian maupun kontrak korporat. Rasakan keheningan kabin listrik dengan Kunci Digital langsung dari smartphone Anda.
+                  </p>
+                </div>
+              </div>
+              <div class="px-6 pb-5 pt-3 border-t border-hairline flex items-center justify-between text-xs text-muted">
+                <span>2,4 rb suka · 148 komentar</span>
+                <a href="https://instagram.com" target="_blank" rel="noreferrer" class="font-semibold text-ink inline-flex items-center gap-1">
+                  <span>Lihat Postingan</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 icon-react icon-react-diagonal"></i>
+                </a>
+              </div>
+            </article>
+
+            <article class="reveal-item card-gpu group lg:col-span-3 rounded-2xl bg-white border border-hairline overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative aspect-video bg-canvas overflow-hidden">
+                  <img
+                    src="images/tech-cockpit.jpg"
+                    alt="Kabin teknologi telemetri KINETA OS untuk klien perusahaan"
+                    width="1344"
+                    height="756"
+                    loading="lazy"
+                    class="w-full h-full object-cover card-img-zoom"
+                  />
+                  <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/92 text-[11px] font-semibold text-ink border border-hairline">
+                    <i data-lucide="linkedin" class="w-3 h-3"></i>
+                    <span>LinkedIn</span>
+                  </span>
+                </div>
+                <div class="p-5">
+                  <div class="text-[11px] text-muted">Kemitraan B2B · 5 hari lalu</div>
+                  <h3 class="mt-1.5 font-display text-base font-bold text-ink">
+                    18 Perusahaan Teknologi Memangkas Emisi Operasional 41%
+                  </h3>
+                  <p class="mt-2 text-xs text-muted leading-relaxed">
+                    Studi kasus implementasi Fleet-as-a-Service di kawasan bisnis Sudirman–Thamrin.
+                  </p>
+                </div>
+              </div>
+              <div class="px-5 pb-4 pt-3 border-t border-hairline text-xs text-muted">
+                890 reaksi profesional
+              </div>
+            </article>
+
+            <article class="reveal-item card-gpu group lg:col-span-3 rounded-2xl bg-white border border-hairline overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative aspect-video bg-canvas overflow-hidden">
+                  <img
+                    src="images/fleet-sedan.jpg"
+                    alt="Uji jalan tol Jakarta Bandung menggunakan sedan listrik KINETA"
+                    width="1344"
+                    height="756"
+                    loading="lazy"
+                    class="w-full h-full object-cover card-img-zoom"
+                  />
+                  <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/92 text-[11px] font-semibold text-ink border border-hairline">
+                    <i data-lucide="play-square" class="w-3 h-3"></i>
+                    <span>TikTok</span>
+                  </span>
+                </div>
+                <div class="p-5">
+                  <div class="text-[11px] text-muted">Edukasi EV · 1 minggu lalu</div>
+                  <h3 class="mt-1.5 font-display text-base font-bold text-ink">
+                    Jakarta–Bandung PP Sekali Pengisian Baterai
+                  </h3>
+                  <p class="mt-2 text-xs text-muted leading-relaxed">
+                    Dokumentasi perjalanan dinas tanpa antre SPBU dengan efisiensi biaya energi hingga 70%.
+                  </p>
+                </div>
+              </div>
+              <div class="px-5 pb-4 pt-3 border-t border-hairline text-xs text-muted">
+                18,2 rb tayangan
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         10. FINAL CTA & SEMANTIC FOOTER
+         ========================================================= -->
+    <footer id="kontak" class="pt-10 pb-10 px-4 sm:px-6 lg:px-10">
+      <div class="mx-auto max-w-7xl">
+        <div class="rounded-2xl sm:rounded-3xl bg-ink text-canvas p-8 sm:p-12 lg:p-14 border border-ink">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-lime">
+                Mulai Perjalanan Anda
+              </span>
+              <h2 class="mt-4 font-display text-h2-fluid font-bold">
+                Siap Beralih ke Mobilitas yang Lebih Cerdas?
+              </h2>
+              <p class="mt-4 text-sm sm:text-base text-hairline/80 leading-relaxed max-w-xl">
+                Lakukan simulasi tarif sewa, jadwalkan uji coba unit, atau
+                konsultasikan kebutuhan armada perusahaan Anda bersama spesialis
+                kami.
+              </p>
+              <div class="mt-7 flex flex-wrap items-center gap-3.5">
+                <button
+                  type="button"
+                  @click="openModal()"
+                  class="btn-sweep-dark touch-target inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-lime text-ink text-sm font-semibold cursor-pointer group"
+                >
+                  <span>Pesan Armada Sekarang</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 icon-react icon-react-right"></i>
+                </button>
+                <button
+                  type="button"
+                  @click="scrollToSection('peta-jalan')"
+                  class="touch-target px-6 py-3.5 rounded-full bg-white/10 border border-white/20 text-sm font-medium text-white hover:bg-white/18 transition-colors cursor-pointer"
+                >
+                  Pelajari Alur Sewa
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 rounded-2xl bg-white/[0.06] border border-white/12 p-6 sm:p-7">
+              <h3 class="font-display text-base font-semibold text-white">
+                Minta Katalog Tarif &amp; Proposal Korporat 2026
+              </h3>
+              <p class="mt-1.5 text-xs text-hairline/70 leading-relaxed">
+                Masukkan alamat email Anda untuk mendapatkan ringkasan tarif dan
+                ketersediaan armada terbaru di seluruh kota hub.
+              </p>
+
+              <div x-show="footerSubmitted" x-cloak class="mt-4 rounded-xl bg-lime/15 border border-lime/40 p-4 text-xs text-canvas leading-relaxed">
+                Terima kasih! Katalog lengkap &amp; jadwal konsultasi telah dikirimkan ke email Anda.
+              </div>
+
+              <form x-show="!footerSubmitted" @submit.prevent="submitFooterForm()" class="mt-5 space-y-3">
+                <label for="footer-email" class="sr-only">Alamat Email Perusahaan atau Pribadi</label>
+                <input
+                  id="footer-email"
+                  type="email"
+                  required
+                  x-model="footerEmail"
+                  placeholder="nama@perusahaan.co.id"
+                  class="touch-target w-full px-4 py-3 rounded-xl bg-[#161917] border border-white/15 text-sm text-white placeholder:text-hairline/40"
+                />
+                <button
+                  type="submit"
+                  class="btn-sweep touch-target w-full py-3 rounded-xl bg-white text-ink text-xs font-semibold cursor-pointer"
+                >
+                  Kirim Katalog &amp; Hubungi Saya
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 pt-10 border-t border-hairline grid grid-cols-1 md:grid-cols-12 gap-8 pb-8">
+          <div class="md:col-span-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-ink flex items-center justify-center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 17L10 7H14L8 17H4Z" fill="#A5C95B" />
+                  <path d="M12 17L16.5 9.5L20 17H12Z" fill="#F5F6F3" />
+                </svg>
+              </span>
+              <span class="font-display text-base font-bold text-ink">KINETA Mobilitas</span>
+            </div>
+            <p class="mt-3 text-xs sm:text-sm text-muted leading-relaxed max-w-xs">
+              Penyedia solusi sewa kendaraan modern, armada listrik, dan
+              manajemen mobilitas korporat terdepan di Indonesia.
+            </p>
+          </div>
+
+          <div class="md:col-span-4">
+            <div class="text-xs font-semibold uppercase tracking-[0.12em] text-ink">Navigasi</div>
+            <div class="mt-3 grid grid-cols-2 gap-2 text-xs sm:text-sm text-muted">
+              <a href="#beranda" @click.prevent="scrollToSection('beranda')" class="hover:text-ink py-1">Beranda</a>
+              <a href="#perusahaan" @click.prevent="scrollToSection('perusahaan')" class="hover:text-ink py-1">Perusahaan</a>
+              <a href="#solusi" @click.prevent="scrollToSection('solusi')" class="hover:text-ink py-1">Solusi Mobilitas</a>
+              <a href="#armada" @click.prevent="scrollToSection('armada')" class="hover:text-ink py-1">Armada Kami</a>
+              <a href="#peta-jalan" @click.prevent="scrollToSection('peta-jalan')" class="hover:text-ink py-1">Alur Sewa</a>
+              <a href="#kontak" @click.prevent="scrollToSection('kontak')" class="hover:text-ink py-1">Kontak</a>
+            </div>
+          </div>
+
+          <div class="md:col-span-4 space-y-2 text-xs sm:text-sm text-muted">
+            <div class="text-xs font-semibold uppercase tracking-[0.12em] text-ink">Hub Pusat Jakarta</div>
+            <p>District 8 SCBD Lot 28, Jl. Jend. Sudirman, Jakarta Selatan 12190</p>
+            <p>+62 21 5098 4420 · Layanan Darurat 24/7</p>
+            <p>Operasional Hub: 06.00 – 23.00 WIB Setiap Hari</p>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+          <span>© 2026 PT KINETA Mobilitas Indonesia. Seluruh hak cipta dilindungi.</span>
+          <div class="flex items-center gap-5">
+            <span>Kebijakan Privasi</span>
+            <span>Syarat &amp; Ketentuan Sewa</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =========================================================
+         INTERACTIVE MODAL SIMULASI & RESERVASI (ALPINE.JS)
+         ========================================================= -->
+    <div
+      x-show="modalOpen"
+      x-cloak
+      role="dialog"
+      aria-modal="true"
+      aria-label="Simulasi Tarif dan Reservasi Armada"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+    >
+      <div
+        x-show="modalOpen"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        @click="closeModal()"
+        class="absolute inset-0 bg-ink/65 backdrop-blur-sm"
+      ></div>
+
+      <div
+        x-show="modalOpen"
+        x-transition:enter="transition ease-out duration-250"
+        x-transition:enter-start="opacity-0 scale-95 translate-y-4"
+        x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+        x-transition:leave="transition ease-in duration-180"
+        x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+        x-transition:leave-end="opacity-0 scale-95 translate-y-3"
+        class="relative z-10 w-full max-w-2xl rounded-2xl sm:rounded-3xl bg-canvas border border-hairline overflow-hidden max-h-[90vh] overflow-y-auto"
+      >
+        <div class="flex items-center justify-between px-6 py-4 bg-white border-b border-hairline">
+          <div>
+            <span class="font-mono-tech text-[11px] uppercase tracking-wider text-muted">KINETA Instant Reservation</span>
+            <h3
+              class="font-display text-lg font-bold text-ink"
+              x-text="selectedSolutionTitle ? 'Pengajuan ' + selectedSolutionTitle : 'Simulasi Tarif & Reservasi Unit'"
+            >
+              Simulasi Tarif &amp; Reservasi Unit
+            </h3>
+          </div>
+          <button
+            type="button"
+            @click="closeModal()"
+            aria-label="Tutup jendela reservasi"
+            class="touch-target w-11 h-11 rounded-full bg-canvas border border-hairline flex items-center justify-center text-ink hover:bg-ink hover:text-white transition-colors cursor-pointer"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Confirmation Screen -->
+        <div x-show="bookingConfirmed" class="p-8 sm:p-10 text-center bg-white">
+          <div class="w-14 h-14 rounded-full bg-lime text-ink flex items-center justify-center mx-auto">
+            <i data-lucide="check-circle-2" class="w-7 h-7"></i>
+          </div>
+          <h4 class="mt-5 font-display text-2xl font-bold text-ink">Permintaan Reservasi Diterima</h4>
+          <p class="mt-2.5 text-sm text-muted max-w-md mx-auto leading-relaxed">
+            Halo <strong class="text-ink" x-text="customerName || 'Pelanggan'"></strong>, tim kami akan mengirimkan tautan verifikasi e-KYC &amp; Kunci Digital untuk
+            <strong class="text-ink" x-text="selectedVehicle.name"></strong>
+            (<span x-text="rentalDays"></span> hari · <span x-text="pickupHub"></span>) ke WhatsApp <span x-text="customerWhatsapp"></span>.
+          </p>
+          <div class="mt-6 rounded-2xl bg-canvas border border-hairline p-4 max-w-sm mx-auto text-xs text-ink">
+            Estimasi Total All-Inclusive: <strong class="text-base block mt-1" x-text="formatIdr(estimatedTotal)"></strong>
+          </div>
+          <button
+            type="button"
+            @click="closeModal()"
+            class="touch-target mt-7 px-6 py-3 rounded-full bg-ink text-white text-xs font-semibold cursor-pointer"
+          >
+            Kembali ke Halaman Utama
+          </button>
+        </div>
+
+        <!-- Simulator Form -->
+        <form x-show="!bookingConfirmed" @submit.prevent="confirmBooking()" class="p-6 space-y-4">
+          <div class="rounded-2xl bg-white border border-hairline p-4 flex flex-col sm:flex-row items-center gap-4">
+            <img
+              :src="selectedVehicle.image"
+              :alt="selectedVehicle.name"
+              width="1344"
+              height="756"
+              class="w-full sm:w-36 aspect-video object-cover rounded-xl bg-canvas"
+            />
+            <div class="flex-1 w-full">
+              <label for="modal-vehicle" class="block text-[11px] font-medium text-muted uppercase tracking-wider">
+                Pilih Unit Kendaraan
+              </label>
+              <select
+                id="modal-vehicle"
+                x-model="selectedVehicleId"
+                class="touch-target mt-1.5 w-full rounded-xl bg-canvas border border-hairline px-3 py-2 text-sm font-semibold text-ink"
+              >
+                <template x-for="v in vehicles" :key="v.id">
+                  <option :value="v.id" x-text="v.name + ' — ' + formatIdr(v.priceDaily) + '/hari'"></option>
+                </template>
+              </select>
+              <div class="mt-2 flex flex-wrap gap-2 text-[11px] text-muted">
+                <span x-text="selectedVehicle.powertrain"></span>
+                <span>·</span>
+                <span x-text="selectedVehicle.range"></span>
+                <span>·</span>
+                <span x-text="selectedVehicle.charging"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-white border border-hairline p-4">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-muted">Durasi Sewa</span>
+                <span class="font-semibold text-ink" x-text="rentalDays + ' Hari'">3 Hari</span>
+              </div>
+              <input
+                type="range"
+                min="1"
+                max="30"
+                x-model.number="rentalDays"
+                aria-label="Durasi sewa dalam hari"
+                class="mt-3 w-full accent-ink cursor-pointer"
+              />
+              <div class="mt-1 flex justify-between text-[10px] text-muted">
+                <span>1 Hari</span>
+                <span>15 Hari</span>
+                <span>30 Hari</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-hairline p-4">
+              <label for="modal-hub" class="block text-xs text-muted">Lokasi Pengambilan / Pengantaran</label>
+              <select
+                id="modal-hub"
+                x-model="pickupHub"
+                class="touch-target mt-2 w-full rounded-xl bg-canvas border border-hairline px-3 py-2 text-xs font-medium text-ink"
+              >
+                <option value="SCBD Jakarta Selatan">SCBD Jakarta Selatan</option>
+                <option value="Bandara Soekarno-Hatta T3">Bandara Soekarno-Hatta T3</option>
+                <option value="Dago Bandung Hub">Dago Bandung Hub</option>
+                <option value="Pakuwon Surabaya Hub">Pakuwon Surabaya Hub</option>
+                <option value="Seminyak Bali Hub">Seminyak Bali Hub</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-hairline p-4 flex items-center justify-between gap-4">
+            <div>
+              <div class="text-sm font-semibold text-ink">Tambahkan Pengemudi Eksekutif</div>
+              <div class="text-xs text-muted">Chauffeur tersertifikat protokol (+Rp 350.000/hari)</div>
+            </div>
+            <button
+              type="button"
+              @click="withDriver = !withDriver"
+              :aria-pressed="withDriver"
+              :class="withDriver ? 'bg-lime' : 'bg-hairline'"
+              class="touch-target w-14 h-8 rounded-full p-1 transition-colors cursor-pointer flex items-center"
+            >
+              <span
+                :class="withDriver ? 'translate-x-6' : 'translate-x-0'"
+                class="block w-6 h-6 rounded-full bg-ink transition-transform"
+              ></span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input
+              type="text"
+              required
+              x-model="customerName"
+              placeholder="Nama Lengkap / Perusahaan"
+              class="touch-target rounded-xl bg-white border border-hairline px-4 py-3 text-sm text-ink placeholder:text-muted/60"
+            />
+            <input
+              type="tel"
+              required
+              x-model="customerWhatsapp"
+              placeholder="Nomor WhatsApp (cth. 0812...)"
+              class="touch-target rounded-xl bg-white border border-hairline px-4 py-3 text-sm text-ink placeholder:text-muted/60"
+            />
+          </div>
+
+          <div class="rounded-2xl bg-ink text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] text-hairline/75 block">Termasuk Asuransi All-Risk &amp; Pengisian Daya Hub</span>
+              <span class="font-display text-2xl font-bold" x-text="formatIdr(estimatedTotal)"></span>
+            </div>
+            <button
+              type="submit"
+              class="btn-sweep-dark touch-target px-6 py-3 rounded-full bg-lime text-ink text-xs font-semibold cursor-pointer shrink-0"
+            >
+              Konfirmasi Reservasi
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
